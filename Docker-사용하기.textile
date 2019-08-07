@@ -1,0 +1,15 @@
+* docker로 mysql 설치하기 
+1. docker run -d --name mysql -p 3306:3306 -v /svc/mysql:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=skbaek1234 -e MYSQL_USER=study -e MYSQL_PASSWORD=study -e MYSQL_DATABASE=studydb mysql:8.0
+2. docker exec -it mysql /bin/bash 로 접속하여 
+mysql -u root -p mysql 실행
+
+** Set Password 이용
+ ` mysql> SET PASSWORD FOR root=password('새비밀번호’);
+ ex ) set password for root=‘bhkim1234’;
+ mysql> flush privileges;     // 이건 꼭 해줘야 반영됨. `
+** grant privilleges 방법.
+==> mysql >grant all privileges on . to root@192.168.1.1 identified by 'root' with grant option;
+  mysql > grant all privileges on . to root identified by 'root' with grant option;
+  mysql> flush privileges;     // 이건 꼭 해줘야 반영됨.
+on .
+on 별.별
